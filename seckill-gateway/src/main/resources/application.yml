@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: seckill-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+    gateway:
+      routes:
+        # 秒杀服务路由
+        - id: seckill-route
+          uri: lb://seckill-core-service
+          predicates:
+            - Path=/seckill/**
+          filters:
+            # 去掉路径前缀（如果需要的话，目前保留前缀）
+            # - StripPrefix=1
+    sentinel:
+      transport:
+        # Sentinel 控制台地址
+        dashboard: 127.0.0.1:8088
+      # 开启 Gateway 适配
+      scg:
+        fallback:
+          mode: response
+          response-status: 429
+          response-body: '{"code":429,"msg":"系统繁忙，请稍后重试"}'
+
+server:
+  port: 9000

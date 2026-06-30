@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: seckill-core-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+  data:
+    redis:
+      host: 192.168.1.30
+      port: 6379
+      password: yUWni9uWybqiwWs6HZHx
+  datasource:
+    # 【修改此处】确保库名是 seckill_demo，IP 和端口正确
+    url: jdbc:postgresql://192.168.1.30:5432/seckill_demo
+    # 【修改此处】改成你本地 PostgreSQL 的真实账号密码
+    username: postgres
+    password: sT66X7TRIkLJyqIJ
+    driver-class-name: org.postgresql.Driver
+  
+rocketmq:
+  name-server: 127.0.0.1:9876
+  producer:
+    group: seckill-producer-group
+
+server:
+  port: 9001
